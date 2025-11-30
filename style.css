@@ -1,0 +1,82 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  background-color: #fff;
+}
+
+#game-container {
+  width: 100%;
+  height: 150px;
+  position: relative;
+  overflow: hidden;
+}
+
+#ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 200px;
+  background-image: url("images/background2.png");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+
+  animation: moveGround 4s linear infinite;
+}
+
+@keyframes moveGround {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: -100%;
+  }
+}
+
+.obstacle {
+  position: absolute;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+
+  right: -100px;
+}
+
+#cactus {
+  animation: moveObstacle 4s linear forwards;
+}
+
+@keyframes moveObstacle {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-1 * var(--total-distance)));
+  }
+}
+
+.cactus-small {
+  background-image: url("images/one-cacti-small-clear.png");
+  width: 168px;
+  height: 60px;
+}
+
+.cactus {
+  background-image: url("images/one-cacti.png");
+  width: 168px;
+  height: 60px;
+}
+
+.cactus-group-3 {
+  background-image: url("images/three-cacti.png");
+  width: 168px;
+  height: 60px;
+}
+
+.cactus-group-4 {
+  background-image: url("images/four-cacti.png");
+  width: 168px;
+  height: 60px;
+}
